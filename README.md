@@ -43,6 +43,7 @@ The workflow is tool-agnostic. The `opencode/` folder is one concrete implementa
 | [docs/workflow.md](docs/workflow.md) | Step-by-step flow, prompts to copy, when to skip it |
 | [docs/agents.md](docs/agents.md) | How each custom agent is designed and how to use it |
 | [docs/research-sources.md](docs/research-sources.md) | Every source this is based on, and what each one contributed |
+| [docs/delegation.md](docs/delegation.md) | When to delegate to subagents, how agents communicate, task brief template |
 | [docs/methodologies.md](docs/methodologies.md) | SDD, ODD, RPI, TDD and instruction-file guidance compared, with evidence quality |
 | [docs/decisions.md](docs/decisions.md) | What was adopted, what was rejected, and what is unproven |
 | [opencode/agents/](opencode/agents) | `explore`, `verify`, `research` agent definitions |
