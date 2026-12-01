@@ -1,0 +1,32 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  // Cheap model for day-to-day implementation. Replace with any model you have.
+  "model": "your-cheap-provider/your-cheap-model",
+  "agents": {
+    // Summaries on a small model. See docs/decisions.md: the cache argument is unproven.
+    "compaction": { "model": "anthropic/claude-haiku-5-5" }
+  },
+  "compaction": {
+    // Do not pay for background summaries that may never be used.
+    "background": false
+  },
+  "providers": {
+    "your-cheap-provider": {
+      "name": "Your Provider",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "https://example.invalid/v1",
+        // Never commit a real key. Use an environment variable or the service env.
+        "apiKey": "{env:YOUR_PROVIDER_API_KEY}"
+      },
+      "models": {
+        "your-cheap-model": {
+          "name": "Your Cheap Model",
+          "capabilities": { "tools": true, "input": ["text"], "output": ["text"] },
+          // Set limits explicitly for custom providers; otherwise defaults are assumed.
+          "limit": { "context": 200000, "input": 200000, "output": 32000 }
+        }
+      }
+    }
+  }
+}
