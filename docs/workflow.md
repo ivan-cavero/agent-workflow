@@ -61,7 +61,8 @@ Write state and next step to `NOTES.md`, then clear the session before an unrela
 7. Every subagent task states: objective, output format, allowed tools, stopping condition.
 
 ## When to skip the flow
-- One-file change with no unfamiliar API: write it directly. `research` answers `No research needed`.
+- Resume test: the change is small, risk is contained, and it could be resumed from the request plus `git diff`. File counts never decide. `research` then answers `No research needed`.
+- `PLAN.md` quotes your requirements verbatim as R1, R2... and is disposable after the task.
 - You already know exactly what to touch.
 
 ## Token habits
