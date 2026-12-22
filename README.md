@@ -49,15 +49,48 @@ The workflow is tool-agnostic. The `opencode/` folder is one concrete implementa
 | [opencode/agents/](opencode/agents) | `explore`, `verify`, `research` agent definitions |
 | [opencode/skills/review/](opencode/skills/review) | On-demand review checklist skill |
 | [opencode/skills/rpi/](opencode/skills/rpi) | On-demand research-plan-implement-verify driver skill |
+| [opencode/skills/prompt-audit/](opencode/skills/prompt-audit) | Prompt/instruction audit skill (report + proposed diff, no edits) |
+| [opencode/commands/prompt-audit.md](opencode/commands/prompt-audit.md) | `/prompt-audit` slash command |
+| [install.ps1](install.ps1) / [install.sh](install.sh) | Copy agents, commands and skills into OpenCode's global config |
 | [opencode/opencode.example.jsonc](opencode/opencode.example.jsonc) | Example config with placeholders only |
 
 ## Quick start (OpenCode V2)
 
-1. Copy `opencode/agents/*.md` to `~/.config/opencode/agents/`.
-2. Copy `opencode/skills/review/` to `~/.config/opencode/skills/review/`.
-3. Edit the `model:` line in each agent to models you actually have (`provider/model`).
-4. Merge the relevant parts of `opencode.example.jsonc` into your config. Never commit API keys.
-5. Run `opencode reload`, then follow [docs/workflow.md](docs/workflow.md).
+On a new PC:
+
+```powershell
+git clone https://github.com/ivan-cavero/agent-workflow.git
+cd agent-workflow
+./install.ps1                 # Windows
+```
+
+```bash
+./install.sh                  # macOS / Linux
+```
+
+The installer copies `opencode/agents`, `opencode/commands` and `opencode/skills` into `~/.config/opencode/`. Existing files are skipped; pass `-Force` / `--force` to overwrite. Pass `-WithPlugins` / `--with-plugins` to also install the recommended plugins (needs `opencode` on `PATH`).
+
+Then:
+
+1. Edit the `model:` line in each agent under `~/.config/opencode/agents/` to models you actually have (`provider/model`).
+2. Merge the relevant parts of `opencode.example.jsonc` into your config. Never commit API keys.
+3. Run `opencode reload`, then follow [docs/workflow.md](docs/workflow.md).
+
+Manual alternative: copy the same folders into `~/.config/opencode/{agents,commands,skills}` and merge the example config.
+
+## Prompt audit
+
+`/prompt-audit [path|global]` audits `AGENTS.md`/`CLAUDE.md`, instruction files, OpenCode agents, commands, skills and rules for contradictions, obsolete guidance, brittle paths and dated prompting patterns. It returns a report plus a proposed diff and does not edit files unless you ask. It never reads or quotes API keys or other secrets. See [the skill](opencode/skills/prompt-audit/SKILL.md).
+
+## Recommended plugins
+
+All are optional npm packages installed with `opencode plugin add` (or the installer's `-WithPlugins` flag):
+
+| Plugin | What it adds | Tradeoff |
+|---|---|---|
+| `@dietrichgebert/ponytail` | Lazy senior dev ruleset, levels and review/audit skills | Injects rules every turn |
+| `@tarquinen/opencode-dcp@latest` | Prunes stale context and duplicate tool output | Can invalidate prompt cache; tune in `~/.config/opencode/dcp.jsonc` |
+| `cc-safety-net@latest` | Blocks destructive shell commands and secret-file access | Check the `shell` option on Windows |
 
 ## Honest limits
 
